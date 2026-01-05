@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📰 Guia de Estudo - Jornalismo Escrito</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary: #1a365d;
+            --secondary: #2c5282;
+            --accent: #ed8936;
+            --light: #f7fafc;
+            --dark: #2d3748;
+            --success: #48bb78;
+            --warning: #ecc94b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        header .subtitle {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+        
+        header .info-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-top: 15px;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Navigation */
+        nav {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        nav h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .nav-item {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .nav-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* Section Styles */
+        .section {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            animation: slideUp 0.6s ease-out both;
+        }
+        
+        .section:nth-child(odd) { animation-delay: 0.1s; }
+        .section:nth-child(even) { animation-delay: 0.2s; }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .section-header:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+        
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+        }
+        
+        .section-header .icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .section.active .section-header .icon {
+            transform: rotate(180deg);
+        }
+        
+        .section-content {
+            padding: 30px;
+            display: none;
+        }
+        
+        .section.active .section-content {
+            display: block;
+            animation: expandContent 0.4s ease-out;
+        }
+        
+        @keyframes expandContent {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 2000px;
+            }
+        }
+        
+        /* Content Cards */
+        .card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .card h4 {
+            color: var(--secondary);
+            margin: 15px 0 10px;
+            font-size: 1.1rem;
+        }
+        
+        .card p {
+            color: var(--dark);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        /* Quote Box */
+        .quote {
+            background: linear-gradient(135deg, #faf5ff, #e9d8fd);
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin: 15px 0;
+            border-left: 4px solid #805ad5;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .quote::before {
+            content: '"';
+            font-size: 4rem;
+            color: #805ad5;
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-family: Georgia, serif;
+        }
+        
+        .quote-author {
+            text-align: right;
+            font-weight: 600;
+            color: #553c9a;
+            margin-top: 10px;
+            font-style: normal;
+        }
+        
+        /* Reference Box */
+        .reference {
+            background: linear-gradient(135deg, #fffaf0, #feebc8);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .reference-label {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .reference p {
+            font-size: 0.95rem;
+            color: #744210;
+        }
+        
+        /* List Styles */
+        .styled-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .styled-list li {
+            padding: 12px 15px 12px 45px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .styled-list li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .styled-list li::before {
+            content: counter(item);
+            counter-increment: item;
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--accent);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .styled-list {
+            counter-reset: item;
+        }
+        
+        /* Numbered Elements */
+        .element-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            margin: 10px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .element-box:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .element-number {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .element-content {
+            flex: 1;
+        }
+        
+        .element-content strong {
+            color: var(--primary);
+        }
+        
+        /* Category Cards */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--success);
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .category-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .category-card .example {
+            background: #f0fff4;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #276749;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 3px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding: 20px;
+            margin: 20px 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 25px;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .timeline-date {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        /* Bibliography Section */
+        .bib-item {
+            padding: 15px 20px;
+            background: white;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid var(--secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .bib-item strong {
+            color: var(--primary);
+        }
+        
+        /* Highlight */
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: #fbd38d;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .section-content {
+                display: block !important;
+            }
+            
+            .section {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+            
+            nav {
+                display: none;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📰 Jornalismo Escrito</h1>
+            <p class="subtitle">Guia Completo de Estudo para a Prova</p>
+            <span class="info-badge">UNIA • 4º Ano • Ciências da Comunicação</span>
+        </header>
+        
+        <nav>
+            <h3>📌 Navegação Rápida</h3>
+            <div class="nav-grid">
+                <a class="nav-item" onclick="toggleSection('section1')">1. Eixo dos Assuntos</a>
+                <a class="nav-item" onclick="toggleSection('section2')">2. Eixo da Profundidade</a>
+                <a class="nav-item" onclick="toggleSection('section3')">3. Surgimento da Imprensa</a>
+                <a class="nav-item" onclick="toggleSection('section4')">4. Construção da Notícia</a>
+                <a class="nav-item" onclick="toggleSection('section5')">5. Bibliografia</a>
+            </div>
+        </nav>
+
+        <!-- PARTE 1: CONHECIMENTO DO CAMPO JORNALÍSTICO -->
+        <div class="section" id="section1">
+            <div class="section-header" onclick="toggleSection('section1')">
+                <h2>📚 1. Jornalismo sobre o Eixo dos Assuntos/Emoções</h2>
+                <span class="icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="card">
+                    <h3>Conceito Principal</h3>
+                    <p>O jornalismo pode ser classificado por <strong>temática</strong> (assuntos que aborda) ou <strong>quanto ao meio</strong> de transmissão. Independentemente do tema (desportivo, político, económico, social), a essência jornalística mantém-se a mesma.</p>
+                    
+                    <div class="quote">
+                        "Jornalismo é jornalismo, seja ele desportivo, político, económico, social. Pode ser propagado em televisão, rádio, jornal, revista ou internet... A essência não muda porque sua natureza é única, e está intimamente ligada às regras da ética e ao interesse público."
+                        <div class="quote-author">— Barbeiro & Rangel, 2006, p. 13</div>
+                    </div>
+                    
+                    <div class="reference">
+                        <span class="reference-label">📖 REFERÊNCIA</span>
+                        <p><strong>BARBEIRO, Heródoto; RANGEL, Patrícia.</strong> (2006). <em>Manual do Jornalismo Esportivo</em>. São Paulo: Contexto. p. 13.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Tipos de Classificação do Jornalismo</h3>
+                    <div class="category-grid">
+                        <div class="category-card">
+                            <h4>🎯 Por Temática</h4>
+                            <p>Jornalismo desportivo, político, económico, social, cultural, científico, etc.</p>
+                        </div>
+                        <div class="category-card">
+                            <h4>📺 Por Meio</h4>
+                            <p>TV (jornalismo televisivo), Rádio (jornalismo radiofónico), Online (jornalismo digital), Impresso</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO 2: EIXO DA PROFUNDIDADE -->
+        <div class="section" id="section2">
+            <div class="section-header" onclick="toggleSection('section2')">
+                <h2>🔍 2. Jornalismo sob o Eixo da Profundidade</h2>
+                <span class="icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="card">
+                    <h3>Os 9 Elementos do Jornalismo</h3>
+                    <p>Segundo <strong>Bill Kovach e Tom Rosenstiel</strong> no livro "Os Elementos do Jornalismo" (2004):</p>
+                    
+                    <div class="element-box">
+                        <div class="element-number">1</div>
+                        <div class="element-content">A primeira obrigação do jornalismo é com a <strong>verdade</strong></div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">2</div>
+                        <div class="element-content">Sua primeira lealdade é com os <strong>cidadãos</strong></div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">3</div>
+                        <div class="element-content">Sua essência é a <strong>disciplina da verificação</strong></div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">4</div>
+                        <div class="element-content">Seus praticantes devem manter <strong>independência</strong> daqueles a quem cobrem</div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">5</div>
+                        <div class="element-content">O jornalismo deve ser um <strong>monitor independente do poder</strong></div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">6</div>
+                        <div class="element-content">O jornalismo deve abrir espaço para a <strong>crítica e o compromisso público</strong></div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">7</div>
+                        <div class="element-content">O jornalismo deve apresentar o que é significativo de forma <strong>interessante e relevante</strong></div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">8</div>
+                        <div class="element-content">O jornalismo deve apresentar as notícias de forma <strong>compreensível e proporcional</strong></div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">9</div>
+                        <div class="element-content">Os jornalistas devem ser livres para trabalhar de acordo com sua <strong>consciência</strong></div>
+                    </div>
+                    
+                    <div class="reference">
+                        <span class="reference-label">📖 REFERÊNCIA</span>
+                        <p><strong>KOVACH, Bill; ROSENSTIEL, Tom.</strong> (2004). <em>Os Elementos do Jornalismo: O que os jornalistas devem saber e o público deve exigir</em>. 2ª ed. Porto: Porto Editora. pp. 22-23.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Origem do Jornalismo Moderno</h3>
+                    <p>Kovach & Rosenstiel (2004, p. 36-37) situam o início do jornalismo moderno nos <strong>cafés de Londres no século XVII</strong>.</p>
+                    
+                    <div class="quote">
+                        "Na Inglaterra, havia cafés especializados em informações específicas. Os primeiros jornais saíram desses cafés por volta de 1609, quando tipógrafos mais atrevidos começaram a recolher informações, fofocas e discussões políticas nos próprios cafés, depois imprimindo tudo."
+                        <div class="quote-author">— Kovach & Rosenstiel, 2004, p. 37</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO 3: SURGIMENTO DO JORNALISMO IMPRESSO -->
+        <div class="section" id="section3">
+            <div class="section-header" onclick="toggleSection('section3')">
+                <h2>🗞️ 3. Surgimento do Jornalismo Impresso</h2>
+                <span class="icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="card">
+                    <h3>Definição de Jornalismo</h3>
+                    <div class="quote">
+                        "O jornalismo surgiu como meio capaz de satisfazer a ancestral necessidade que os seres humanos sentem de comunicar entre si, de romper a fronteira do silêncio que durante muito tempo os separou."
+                        <div class="quote-author">— Letria & Goulão, 1982, p. 9</div>
+                    </div>
+                    
+                    <div class="quote">
+                        "O jornalismo... não é propriamente uma invenção. Como processo social e histórico laboriosamente aperfeiçoado no tempo, procede a imprensa. Da mesma forma que a arte de imprimir que tem uma idade imemorial, antecede a tipografia e dela se distingue."
+                        <div class="quote-author">— Juarez Bahia (in Letria & Goulão, 1982, p. 10)</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Três Fenómenos do Surgimento do Jornalismo</h3>
+                    <p>Segundo Letria & Goulão (1982, pp. 9-17), três fenómenos contribuíram para o surgimento do jornalismo moderno:</p>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="timeline-date">~2500 anos atrás</span>
+                            <h4>1. Invenção do Alfabeto pelos Fenícios</h4>
+                            <p>A criação do alfabeto possibilitou a codificação da comunicação escrita.</p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <span class="timeline-date">105 A.C.</span>
+                            <h4>2. Invenção do Papel</h4>
+                            <p>"O chinês Tsai Lun inventa um material de primeira importância na história da comunicação."</p>
+                            <div class="reference">
+                                <p><em>Letria & Goulão, 1982, p. 10</em></p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <span class="timeline-date">1440</span>
+                            <h4>3. Imprensa de Gutenberg</h4>
+                            <div class="quote">
+                                "Deu o passo essencial; reinventou a tipografia e aperfeiçoou-a no momento preciso em que a sociedade necessitava... Gutemberg como pai da tipografia, pois foi ele, o homem que colocou à disposição da sociedade o sistema de reprodução mecânica da escrita, no preciso momento em que a sociedade necessitava dessa invenção."
+                                <div class="quote-author">— Crato, 1982, pp. 22-23</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Paternidade do Jornalismo</h3>
+                    <p><strong>Júlio César</strong>, na qualidade de imperador de Roma em <strong>69 A.C.</strong>, mandou difundir informações referentes a conquistas de novos territórios através das <span class="highlight">"Acta Diurna Populi Romani"</span>, que narravam acontecimentos sobre o império e o povo.</p>
+                    <div class="reference">
+                        <span class="reference-label">📖 REFERÊNCIA</span>
+                        <p>Letria & Goulão, 1982, pp. 10-11</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>⚠️ Fatores que Impediram a Expansão</h3>
+                    <p>A chamada <strong>"Era da Elitização da Imprensa"</strong> (Vidal Machado, 2023) caracterizou-se por:</p>
+                    
+                    <div class="category-grid">
+                        <div class="category-card" style="border-top-color: #e53e3e;">
+                            <h4>📚 Analfabetismo</h4>
+                            <p>Elevada taxa de analfabetismo por parte dos leitores/cidadãos</p>
+                        </div>
+                        <div class="category-card" style="border-top-color: #e53e3e;">
+                            <h4>💰 Poder de Compra</h4>
+                            <p>Fraco poder de compra da população em geral</p>
+                        </div>
+                        <div class="category-card" style="border-top-color: #e53e3e;">
+                            <h4>🎯 Difusão Restrita</h4>
+                            <p>Difusão limitada apenas à grande escola e elites</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Citação de Alexandre Herculano</h3>
+                    <div class="quote">
+                        "Se a arte de escrever foi o mais admirável invento do homem, o mais poderoso e fecundo foi certamente a imprensa."
+                        <div class="quote-author">— Alexandre Herculano (in Crato, 1982, p. 11)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO 4: CONSTRUÇÃO DA NOTÍCIA -->
+        <div class="section" id="section4">
+            <div class="section-header" onclick="toggleSection('section4')">
+                <h2>✍️ 4. Construção da Notícia Impressa</h2>
+                <span class="icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="card">
+                    <h3>Estrutura do Lead</h3>
+                    <p>A notícia responde a critérios clássicos formulados há vinte séculos por <strong>Quintiliano</strong>, preceptor dos sobrinhos do imperador Domiciano:</p>
+                    
+                    <div class="quote">
+                        "Quis, quid, ubi, quibus auxilius, cur, quomodo, quando?"
+                        <div class="quote-author">— Quintiliano (Fórmula Clássica)</div>
+                    </div>
+                    
+                    <h4>As 6 Perguntas do Lead (versão moderna):</h4>
+                    <div class="category-grid">
+                        <div class="category-card"><h4>👤 QUEM?</h4><p>Quis</p></div>
+                        <div class="category-card"><h4>❓ O QUÊ?</h4><p>Quid</p></div>
+                        <div class="category-card"><h4>📍 ONDE?</h4><p>Ubi</p></div>
+                        <div class="category-card"><h4>🕐 QUANDO?</h4><p>Quando</p></div>
+                        <div class="category-card"><h4>🔧 COMO?</h4><p>Quomodo</p></div>
+                        <div class="category-card"><h4>💡 PORQUÊ?</h4><p>Cur</p></div>
+                    </div>
+                    
+                    <p style="margin-top: 20px;">Estas questões <em>"determinam quase sempre a estrutura de uma notícia e deveriam, em princípio, levar o jornalista a dar uma visão sucinta e ao mesmo tempo completa do acontecimento que relata, desde o primeiro parágrafo (o lead) da notícia."</em></p>
+                </div>
+                
+                <div class="card">
+                    <h3>Técnicas de Identificação de Personagens Noticiosas</h3>
+                    <p>Segundo <strong>Mar de Fontcuberta</strong> (2002, p. 49):</p>
+                    
+                    <div class="element-box">
+                        <div class="element-number">1</div>
+                        <div class="element-content">
+                            <strong>Cargos que exercem</strong><br>
+                            <span class="example">Ex: Bill Clinton, Presidente dos EUA</span>
+                        </div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">2</div>
+                        <div class="element-content">
+                            <strong>Pela profissão</strong><br>
+                            <span class="example">Ex: O Futebolista Gelson Dala</span>
+                        </div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">3</div>
+                        <div class="element-content">
+                            <strong>Pelas características físicas</strong><br>
+                            <span class="example">Ex: Michael Ree, homem mais alto do mundo</span>
+                        </div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">4</div>
+                        <div class="element-content">
+                            <strong>Por uma determinada ação</strong><br>
+                            <span class="example">Ex: Sebastião Mbimbi, homem que salvou o Ex-Presidente</span>
+                        </div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">5</div>
+                        <div class="element-content">
+                            <strong>Identificação permanente</strong><br>
+                            <span class="example">Ex: O Escritor Zé Eduardo Água Lusa</span>
+                        </div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">6</div>
+                        <div class="element-content">
+                            <strong>Derivada de parentesco</strong><br>
+                            <span class="example">Ex: Cristianinho, filho de CR7</span>
+                        </div>
+                    </div>
+                    
+                    <div class="quote" style="margin-top: 20px;">
+                        "O jornalista deve sempre mencionar os dados identitários dos sujeitos informativos 'sem considerar de antemão que o leitor já conhece..., mas há individualidades que uma vez identificadas não necessitam de apresentação. Quando o Jornalista se refere ao Papa João Paulo II, são escusados mais identificativos."
+                        <div class="quote-author">— Fontcuberta, 2002, p. 49</div>
+                    </div>
+                    
+                    <div class="reference">
+                        <span class="reference-label">📖 REFERÊNCIA</span>
+                        <p><strong>FONTCUBERTA, Mar de.</strong> (2002). <em>A Notícia: Pistas para Compreender o Mundo</em>. 2ª ed. Lisboa: Editorial Notícias.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Técnicas de Atribuição de Declarações</h3>
+                    
+                    <div class="quote">
+                        "É o modo como os jornalistas revelam que a sua informação tem origem numa determinada fonte... quando se divulgam opiniões ou pontos de vista o jornalista sempre deve citar «quem disse o quê»."
+                        <div class="quote-author">— Fontcuberta, 2002, p. 48</div>
+                    </div>
+                    
+                    <h4>Finalidades da Atribuição (Fontcuberta, 2002, p. 48):</h4>
+                    <ul class="styled-list">
+                        <li>Revelar a fonte da informação</li>
+                        <li>Garantia de fidelidade dos factos</li>
+                        <li>Situar o destinatário do enunciado jornalístico</li>
+                    </ul>
+                    
+                    <h4 style="margin-top: 25px;">Fórmulas de Atribuição (Fontcuberta, 2002, p. 50):</h4>
+                    <p style="background: #e2e8f0; padding: 15px; border-radius: 10px; font-weight: 500;">
+                        Disse • Afirmou • Acrescentou • Declarou • Respondeu • Referiu • Destacou • Sublinhou • Mencionou
+                    </p>
+                    
+                    <h4 style="margin-top: 25px;">Tipos de Atribuições (Fontcuberta, 2002, p. 51):</h4>
+                    
+                    <div class="element-box">
+                        <div class="element-number">1</div>
+                        <div class="element-content">
+                            <strong>Atribuição Direta</strong><br>
+                            Ouve-se as vozes dos personagens informativos na primeira pessoa, após enquadramento de voz off do jornalista.
+                        </div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">2</div>
+                        <div class="element-content">
+                            <strong>Atribuição Indireta</strong><br>
+                            Por norma feito pelo jornalista/repórter. "Discurso indireto, transição da mesma fala, subordina a um verbo declarativo... há que fazer uma série de operações."
+                            <div class="reference" style="margin-top: 10px; padding: 10px;">
+                                <p><em>Ricardo, 2003, p. 153</em></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="element-box">
+                        <div class="element-number">3</div>
+                        <div class="element-content">
+                            <strong>Atribuição com Reserva Total (Off the Record)</strong><br>
+                            Serve para munir os jornalistas com mais informações pertinentes, mas o mesmo não atribui as falas a nenhum personagem no texto noticioso.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO 5: BIBLIOGRAFIA -->
+        <div class="section" id="section5">
+            <div class="section-header" onclick="toggleSection('section5')">
+                <h2>📚 5. Bibliografia Completa</h2>
+                <span class="icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="card">
+                    <h3>Referências Bibliográficas para Citação</h3>
+                    
+                    <div class="bib-item">
+                        <strong>BARBEIRO, Heródoto; RANGEL, Patrícia.</strong> (2006). <em>Manual do Jornalismo Esportivo</em>. São Paulo: Contexto.
+                    </div>
+                    
+                    <div class="bib-item">
+                        <strong>CRATO, Nuno.</strong> (1982). <em>A Imprensa</em>. Lisboa: Editorial Presença.
+                    </div>
+                    
+                    <div class="bib-item">
+                        <strong>FONTCUBERTA, Mar de.</strong> (2002). <em>A Notícia: Pistas para Compreender o Mundo</em>. 2ª ed. Lisboa: Editorial Notícias.
+                    </div>
+                    
+                    <div class="bib-item">
+                        <strong>KOVACH, Bill; ROSENSTIEL, Tom.</strong> (2004). <em>Os Elementos do Jornalismo: O que os jornalistas devem saber e o público deve exigir</em>. Porto: Porto Editora.
+                    </div>
+                    
+                    <div class="bib-item">
+                        <strong>LETRIA, José Jorge; GOULÃO, José.</strong> (1982). <em>Noções de Jornalismo: História e Técnica</em>. Lisboa: Livros Horizonte.
+                    </div>
+                    
+                    <div class="bib-item">
+                        <strong>RICARDO, Daniel.</strong> (2003). <em>Ainda Bem que me Pergunta: Manual de Escrita Jornalística</em>. 1ª ed. Lisboa: Editorial Notícia.
+                    </div>
+                    
+                    <div class="bib-item">
+                        <strong>SEPAC.</strong> (2003). <em>Jornalismo Impresso</em>. São Paulo.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>💡 Dicas para a Prova</h3>
+                    <ul class="styled-list">
+                        <li>Cita sempre <strong>autor, ano e página</strong> nas respostas</li>
+                        <li>Memoriza as <strong>6 perguntas do Lead</strong> (Quintiliano)</li>
+                        <li>Lembra os <strong>9 elementos do jornalismo</strong> (Kovach & Rosenstiel)</li>
+                        <li>Conhece os <strong>3 fenómenos</strong> do surgimento do jornalismo</li>
+                        <li>Domina os <strong>3 tipos de atribuição</strong> de declarações</li>
+                        <li>Sabe as <strong>6 categorias</strong> de identificação de personagens</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>📰 Guia de Estudo - Jornalismo Escrito/Impresso</p>
+            <p>UNIA • Ciências da Comunicação • 4º Ano • 2025/2026</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Boa sorte na prova! 🍀</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            const wasActive = section.classList.contains('active');
+            
+            // Close all sections
+            document.querySelectorAll('.section').forEach(s => {
+                s.classList.remove('active');
+            });
+            
+            // Open clicked section if it wasn't already open
+            if (!wasActive) {
+                section.classList.add('active');
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        // Open first section by default
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('section1').classList.add('active');
+        });
+    </script>
+</body>
+</html>
